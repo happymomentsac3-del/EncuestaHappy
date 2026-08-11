@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fade-in 0.3s ease; }
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(260px) rotate(420deg); opacity: 0; }
+}
+.confetti-piece {
+  position: absolute;
+  top: 0;
+  border-radius: 2px;
+  animation: confetti-fall linear forwards;
+}
+
+/* Tarjeta tipo boleto de evento, con muescas circulares en la línea punteada */
+.ticket-divider {
+  position: relative;
+  border-top: 2px dashed #ddd7ee;
+  margin: 0 18px;
+}
+.ticket-divider::before,
+.ticket-divider::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #faf8ff;
+}
+.ticket-divider::before {
+  left: -30px;
+}
+.ticket-divider::after {
+  right: -30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece,
+  .animate-fade-in {
+    animation: none !important;
+  }
+}
